@@ -14,7 +14,7 @@ located by URL, allowing them to be loaded over the network.
 Examples:
 
 
-```
+```java
 addClassPath( "/home/pat/java/classes" );
 addClassPath( "/home/pat/java/mystuff.jar" );
 addClassPath( new URL("http://myserver/~pat/somebeans.jar") );
@@ -27,7 +27,7 @@ area.
 If you add a relative path to the classpath it is evaluated to an absolute
 path; it does not "move with you".
 
-```
+```java
 cd("/tmp");
 addClassPath("."); // /tmp
 ```
@@ -103,7 +103,7 @@ discussion of class loading details below.
 
 You can also reload all of the classes in a specified package:
 
-```
+```java
 reloadClasses("mypackage.*");
 ```
 
@@ -114,14 +114,14 @@ if you have some of the package in one directory and some in another).
 As a special case for reloading unpackaged classes the following commands
 are equivalent:
 
-```
+```java
 reloadClasses(".*") 
 reloadClasses("&lt;unpackaged&gt;")
 ```
 
 You can also reload just an individual class file:
 
-```
+```java
 reloadClasses("mypackage.MyClass") 
 ```
 
@@ -146,7 +146,7 @@ for the standard Class.forName() method.
 The getClass() command will load a class by name, using the BeanShell
 classpath.  Alternately, you can consult the class manager explicitly:
 
-```
+```java
 name="foo.bar.MyClass";
 c = getClass( name );
 c = BshClassManager.classForName( name );  // equivalent
@@ -203,7 +203,7 @@ in layers as necessary to achieve desired effects.
 
 The following diagram illustrates the two layer class loading scheme:
 
-<img src="bshclassloading.gif"/> (??)
+<img src="https://cdn.rawgit.com/beanshell/beanshell/2.0b5/docs/manual/images/bshclassloading.gif"/> 
 
 A "base" class loader is used to handle course changes to the classpath 
 including added path.  Unless directed by setClassPath() the base loader will
